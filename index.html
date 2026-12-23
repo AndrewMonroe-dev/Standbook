@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-THRJTVaZr9Pmyi6M+PRMi2QTd4sCtzOfD5rOEvARP9Q='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#193e35">
+<link rel="icon" href="data:,">
+<title>Standbook | Private ledger</title>
+<style>
+*{box-sizing:border-box} :root{--forest:#174737;--ink:#16372f;--muted:#576962;--paper:#faf8ef;--line:#dadfd1;--tan:#f3eedf;--peach:#ffe9d4;--clay:#9a4528;--leaf:#e3efdf}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit}button{font-weight:600;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:#fffef9;line-height:1.3}button:hover{background:var(--tan)}button:disabled{opacity:.55;cursor:default}button.primary{background:var(--forest);color:white;border-color:var(--forest)}button.primary:hover{background:#246149}button.accent{background:#f5ca82;color:#203d2f;border-color:#f5ca82}button.link,nav button{border:0;background:none;padding:9px 10px}button.link{color:#215c4b;text-decoration:underline;text-underline-offset:4px}button.danger{color:#952d1a}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline:3px solid #d78b37;outline-offset:2px}
+h1,h2,h3,p{margin:0 0 12px}h1,h2,.brand,.sum{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(34px,4.2vw,54px)}h2{font-size:27px}h3{font-size:17px}p:last-child{margin-bottom:0}small,.muted,.minor{font-size:14px;color:var(--muted)}small{display:block;line-height:1.45;font-weight:400}.eyebrow{text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--muted);margin-bottom:9px}
+header{border-bottom:1px solid var(--line);background:#fffef8}.wrap{width:min(1080px,92%);margin:auto}.bar,.row,.between,nav,.brand,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,.between{justify-content:space-between}.bar{min-height:78px}.brand{font-size:29px;font-weight:bold;gap:9px}.brand svg{width:39px;height:39px}nav{gap:4px}nav .on{background:var(--leaf);color:var(--forest)}main{padding:34px 0 40px}footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:13px}
+.grid,.pair,.stats,.splash{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}.grid{grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}.panel,.splash,.hero{border-radius:21px;border:1px solid var(--line);background:#fffef9;padding:23px;min-width:0}.splash{grid-template-columns:1.2fr 1fr;padding:0;gap:0;overflow:hidden;margin:3vh auto 20px}.welcome{background:#e5ecdc;display:flex;flex-direction:column;justify-content:space-between}.intro{padding:40px 40px 12px}.intro p{max-width:41ch}.scene{display:block;width:100%;height:auto;align-self:end}.gate{padding:36px;align-self:center}.wide{width:100%}.tag{display:inline-flex;align-items:center;background:var(--leaf);color:#2f5445;font-size:13px;font-weight:600;padding:5px 10px;border-radius:30px}.tag.warn,.demo{background:var(--peach);color:#833c20}.demo{padding:9px 15px;border-radius:12px;margin-bottom:18px}
+.hero{display:flex;justify-content:space-between;position:relative;overflow:hidden;align-items:stretch;padding:0;background:var(--forest);color:white;border:0;margin-top:20px}.hero .scene{max-width:43%;align-self:stretch;flex-shrink:0;background:#e5ecdc}.hero .intro{flex:1;min-width:0;padding:27px 30px}.hero .eyebrow,.hero small{color:#dae9da}.hero .sum{font-size:clamp(35px,5vw,56px);margin-bottom:7px}.hero .row{margin-top:22px;color:var(--ink)}.stat strong{font:normal clamp(22px,3vw,33px)/1.2 Georgia,serif;display:block;margin:6px 0}.stat{padding:18px 21px}.minus,.error{color:var(--clay)}.positive{color:#1d654a}.item,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;width:100%;font-weight:400}.item:last-child,.line:last-child{border:0}.item:hover{background:#f5f6eb}.item b{font-weight:650}.item>span:first-child{flex:1;min-width:0}.amount{text-align:right;max-width:45%;font-weight:650}.line{padding:9px 0}.line strong{max-width:52%;text-align:right}.total{font-weight:bold;border-top:2px solid var(--ink)}.empty{text-align:center;padding:22px 10px}.stack>*+*,.space{margin-top:16px}.line+.line{margin-top:0}.tip,.error{padding:13px 15px;border-radius:11px;background:var(--leaf);font-size:15px}.error{background:#ffeee7}.error:empty{display:none}.tip.warn{background:var(--peach);color:#783b25}
+form{margin:0}label{font-size:14px;font-weight:650;display:block;min-width:0}input,select{display:block;min-width:0;width:100%;margin:5px 0 3px;background:white;border:1px solid #a6b6ad;border-radius:9px;padding:10px 11px;font-size:16px;min-height:46px;font-weight:400}input[type=checkbox]{width:20px;min-height:20px;margin:0;flex:none;accent-color:var(--forest)}input[type=file]{font-size:14px}.tools select,.tools input{width:auto;max-width:100%;margin:0}.tools input{flex:1;min-width:120px}.tools{margin:14px 0}dialog{width:min(510px,94vw);max-height:92dvh;padding:24px;background:var(--paper);border:0;border-radius:20px;color:var(--ink)}dialog::backdrop{background:#0e281fc2}body:has(dialog[open]){overflow:hidden}summary{cursor:pointer;font-weight:650;padding:10px 0}.check{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.check span{flex:1}.check strong{text-align:right}.note{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#183b30;color:white;max-width:92%;width:max-content;border-radius:14px;box-shadow:0 5px 16px #0002;z-index:5}.note:empty{display:none}.close{padding:8px 14px;font-size:20px}hr{margin:18px 0;border:0;border-top:1px solid var(--line)}.meter{height:7px;background:#eeeadd;border-radius:8px;margin:1px 0 11px}.meter div{height:100%;background:#9aaf85;border-radius:8px}
+@media(max-width:870px){.bar{padding:12px 0}.bar nav{order:3;width:100%;justify-content:space-around}.grid,.splash{grid-template-columns:1fr}.splash{margin-top:0}.welcome{display:grid;grid-template-columns:1.15fr 1fr}.intro,.gate{padding:24px}.hero .scene{max-width:38%}.intro h1{font-size:36px}.gate{width:min(510px,100%);margin:auto}.grid{gap:15px}}
+@media(max-width:620px){body{font-size:15px}.wrap{width:92%}main{padding-top:18px}.brand{font-size:25px}.brand svg{width:33px;height:33px}.bar{gap:9px}nav button{padding:8px 6px;font-size:14px;min-height:40px}.stats{gap:7px;margin:12px 0}.stat.panel{padding:13px 8px;border-radius:12px}.stat .eyebrow{font-size:10px;letter-spacing:.03em}.stat strong{font-size:clamp(15px,4.5vw,23px)}.stat small{font-size:12px}.panel,dialog{padding:17px}.hero .intro{padding:21px}.hero .scene{position:absolute;right:0;top:0;width:25%;height:82px;border-radius:0 0 0 65px}.hero .sum{max-width:78%;font-size:34px}.hero .row{gap:7px}.hero button{padding:10px 12px}.welcome{display:block}.intro{padding:20px 20px 0}.welcome .scene{height:158px;margin-top:8px}.welcome h1{font-size:32px}.gate{padding:20px}.between h1{font-size:32px;margin-bottom:0}.pair{gap:11px}.row{gap:7px}.minor{font-size:12px}small{font-size:13px}.tools select{flex:1}.tools .search{flex-basis:100%}.line{font-size:14px}h2{font-size:24px}.demo button{min-height:34px}.panel .between h2{margin:0}.tools input[type=month]{min-width:188px;width:188px;flex:none;font-size:15px}.tools select#period{flex:none;width:110px}.check{gap:8px}}
+@media(max-width:360px){nav button{font-size:12px}.stats{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.bar .minor{display:none}}
+@media print{header nav,button,footer,.note,.scene,.demo{display:none!important}.grid{display:block}.panel,.hero,.hero .eyebrow,.hero small{background:white;color:black}.panel{margin:10px 0}.line,.check{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#174737" stroke-width="2.5" stroke-linejoin="round"><path d="M7 19v19h30V19M3 38h38M4 16 10 5h24l6 11q0 9-9 4-4 5-9 0-5 5-9 0-9 5-9-4Z" fill="#f2ce88"/><path d="m13 20 3-15m6 15V5m9 15L28 5M7 29h30"/></svg>Standbook</div><nav id="nav" aria-label="Main"></nav><div id="status" class="row"></div></div></header>
+<main id="page" class="wrap"></main><footer class="wrap between"><span>Standbook &nbsp; / &nbsp; Personal ledger in USD</span><span>Private to this browser &nbsp; · &nbsp; No automatic sync</span></footer>
+<dialog id="modal" aria-labelledby="dt"></dialog><div id="notice" class="note" role="status"></div>
+<noscript>Turn on JavaScript to use Standbook.</noscript>
+<template id="art"><svg class="scene" viewBox="0 0 540 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="540" height="310" fill="#e5ecdc"/><circle cx="380" cy="112" r="75" fill="#f2c578"/>
+<g fill="none" stroke="#59785e" stroke-width="2.8" stroke-linecap="round"><path d="M80 62q10-2 15 7 5-10 14-10m10-19q8 0 11 6 3-7 11-8M244 75q6-1 10 4 3-6 9-6"/></g>
+<path fill="#aabf95" d="M0 148Q124 81 286 167Q468 100 540 140V310H0"/>
+<path fill="#739878" d="M0 178Q161 113 412 222L540 179V310H0"/>
+<path fill="#496f54" d="M0 236Q219 161 540 217V310H0"/>
+<path fill="#e2c99b" d="M540 210Q443 209 402 228T150 310H360Q325 266 540 224"/>
+<g fill="#285442"><path d="M80 246v-95h6v95zM35 198Q26 123 84 91q64 36 37 104-16 23-37 1-24 22-49 2"/><path d="M467 212v-70h5v70zm-27-48q-10-24 30-74 43 57 27 81t-57-7"/></g>
+<g stroke="#1d4134" stroke-width="4" stroke-linejoin="round"><path fill="#a86946" d="M166 139h201v123H166z"/><path fill="#f8e7bd" d="M151 254h229v12H151zm13-123h12v127h-12zm193 0h12v127h-12z"/><path fill="#f1d59b" d="M175 142h182v65H175z"/>
+<path fill="#fff5d7" d="M188 182q-3-21 29-22 31 1 28 22zm61 0q0-15 20-16t21 16z"/><path fill="#f8f0d8" d="M190 108V71h151v37z"/><path fill="#bd5432" d="M141 146l31-45h189l31 45v7q-12 19-31 1-18 17-32 0-16 15-31 0-16 16-31 0-19 14-32 0-15 13-31 0-15 14-32 0-16 15-31-1Z"/>
+<path fill="#fdf1cb" stroke="none" d="M174 152l24-49h24l-19 49q-14 14-29 0m63 0 7-49h21v49q-14 13-28 0m63 0-9-49h21l15 49q-14 13-27 0m63 0-24-49h20l30 49q-11 15-26 0"/>
+<path fill="#feeac4" d="M148 184h234v12H148z"/><path stroke-width="2" d="M192 201v47m19-47v47m19-47v47m19-47v47m19-47v47m19-47v47m19-47v47m19-47v47m19-47v47"/>
+<path fill="#64866a" d="M310 184v-20h33v20zM312 165q-10-22 14-16 14-15 20 2t-34 14"/>
+<path fill="none" stroke-width="2.5" d="M234 88q30-9 64 0m-38 6-10-9 10-7m12 16-9-9 9-7m12 16-9-9 9-7"/></g>
+<path fill="#183f32" d="M0 267q24-22 43 2-3-36 38-16 23-31 45 10 19-23 42 14 37-7 51 33H0zm540-29q-23-18-40 14-41-41-54 22-33-25-54 36h148"/>
+<g fill="#f6cf83"><circle cx="45" cy="279" r="5"/><circle cx="146" cy="289" r="5"/><circle cx="105" cy="266" r="4"/><circle cx="494" cy="271" r="6"/><circle cx="457" cy="293" r="4"/></g></svg></template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),page=$("page"),modal=$("modal"),art=$("art").innerHTML;
+const escapeHTML=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const e=escapeHTML;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const dateText=x=>new Date(x+"T12:00:00").toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const validDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&x>='1900-01-01'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const fmt=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}),money=c=>fmt.format((c||0)/100);
+const int=(s,signed=false)=>{
+ s=String(s??'').trim()||'0';
+ if(!/^-?(?:\d{1,7}(?:\.\d{0,2})?|\.\d{1,2})$/.test(s)||(!signed&&s.startsWith('-')))throw Error('Use dollars and up to two decimal places, like 18.50. Leave out $ and commas.');
+ const [a,b='']=s.replace('-','').split('.');
+ return (s.startsWith('-')?-1:1)*(Number(a)*100+Number(b.padEnd(2,'0')));
+};
+const sum=(rows,fn)=>rows.reduce((s,r)=>s+fn(r),0);
+const uid=()=>crypto.randomUUID();
+const types={sale:'Sale',expense:'Expense',refund:'Refund',tax:'Sales tax paid',credit:'Expense credit'};
+const kinds=['Cottage food','Handmade goods','Mixed order'];
+const costs=['Ingredients','Packaging','Tools & equipment','Stand construction','Permits & insurance','Supplies','Advertising','Utilities','Transport','Other fees','Other expense'];
+const channels=['Square','Cash','Other'];
+const nav=['Overview','Entries','Deposits','Backups'];
+const empty=()=>({version:1,rows:[],matches:[]});
+const net=r=>r.type==='sale'?r.amount-r.fee:r.type==='refund'?-r.amount+r.fee:r.type==='credit'?r.amount:-r.amount;
+const taxPart=r=>r.type==='sale'?r.tax:r.type==='refund'?-r.tax:r.type==='tax'?-r.amount:0;
+const totals=rs=>{
+ const by=t=>rs.filter(r=>r.type===t);
+ const gross=sum(by('sale'),r=>r.amount-r.tax),returns=sum(by('refund'),r=>r.amount-r.tax);
+ const fees=sum(rs,r=>r.type==='refund'?-r.fee:r.fee);
+ const spent=sum(by('expense'),r=>r.amount)-sum(by('credit'),r=>r.amount);
+ const tax=sum(rs,taxPart),flow=sum(rs,net),food=sum(by('sale'),r=>r.food);
+ return {gross,returns,spent,fees,food,tax,flow,result:gross-returns-spent-fees,remit:sum(by('tax'),r=>r.amount)};
+};
+const isID=x=>typeof x==='string'&&/^[0-9a-f-]{36}$/.test(x);
+const payment=r=>['sale','refund'].includes(r.type);
+const remainder=(r,rows)=>{const back=rows.filter(b=>b.parent===r.id);return {food:r.food-sum(back,b=>b.food),other:r.amount-r.tax-r.food-sum(back,b=>b.amount-b.tax-b.food),tax:r.tax-sum(back,b=>b.tax),fee:r.fee-sum(back,b=>b.fee)}};
+function validate(b){
+ const need=(ok,msg)=>{if(!ok)throw Error(msg||'Unsupported or damaged ledger. No changes were saved.')};
+ need(b?.version===1&&Array.isArray(b.rows)&&Array.isArray(b.matches)&&b.rows.length<=100000&&b.matches.length<=100000);
+ const ids=new Map(),refs=new Set(),used=new Set(),batches=new Set(),left=new Map();
+ const str=(x,n)=>typeof x==='string'&&x.length<=n&&!/[\u0000-\u001f]/.test(x);
+ for(const r of b.rows){
+  need(isID(r.id)&&!ids.has(r.id)&&validDate(r.date)&&Object.hasOwn(types,r.type));
+  need(str(r.title,90)&&!!r.title.trim()&&str(r.ref,48),'Enter a description and use a short receipt number.');
+  need([r.amount,r.tax,r.fee,r.food].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=999999999)&&r.amount>0,'Enter an amount above zero.');
+  need(r.tax+r.food<=r.amount&&r.fee<=r.amount,'Check the sales tax, food portion and fee against the receipt total.');
+  if(payment(r)){
+   need(channels.includes(r.channel)&&kinds.includes(r.kind));
+   need(r.channel!=='Cash'||!r.fee,'Cash entries cannot have a processing fee.');
+   need(r.kind==='Mixed order'||r.food===(r.kind===kinds[0]?r.amount-r.tax:0));
+   if(r.type==='sale'){
+    need(r.amount>r.tax,'Tax must be less than the amount paid.');
+    if(r.kind===kinds[2])need(r.food>0&&r.food<r.amount-r.tax,'Enter the food portion before tax. Use a single category if there was only one type of sale.');
+    left.set(r.id,{food:r.food,other:r.amount-r.tax-r.food,tax:r.tax,fee:r.fee});
+    if(r.ref){const k=r.channel+'|'+r.ref.trim().toLowerCase();need(!refs.has(k),'That sale reference is already in this payment method. Check for a duplicate.');refs.add(k)}
+   }
+  }else need(!r.food&&!r.tax&&!r.fee&&r.channel===''&&(r.type==='tax'?r.kind==='Tax payment':costs.includes(r.kind)));
+  need(r.type==='refund'?isID(r.parent):r.parent==='');ids.set(r.id,r);
+ }
+ for(const r of b.rows.filter(r=>r.type==='refund')){
+  const sale=ids.get(r.parent),l=left.get(r.parent);
+  need(l&&sale.channel===r.channel&&sale.kind===r.kind,'A refund needs its original sale. Correct or remove the refund first.');
+  need(r.date>=sale.date,'A refund cannot predate the sale.');
+  l.food-=r.food;l.other-=r.amount-r.tax-r.food;l.tax-=r.tax;l.fee-=r.fee;
+  need(Math.min(l.food,l.other,l.tax,l.fee)>=0,'This exceeds the original food, goods, tax or fee remaining after earlier refunds.');
+ }
+ for(const m of b.matches){
+  need(isID(m.id)&&!batches.has(m.id)&&validDate(m.date)&&str(m.ref,48)&&m.ref.trim()&&Array.isArray(m.ids)&&m.ids.length&&Number.isSafeInteger(m.amount));
+  need(!batches.has('ref'+m.ref.toLowerCase()),'This transfer reference is already in use.');
+  batches.add(m.id);batches.add('ref'+m.ref.toLowerCase());
+  need(m.amount===sum(m.ids,id=>{const r=ids.get(id);need(r?.channel==='Square'&&!used.has(id)&&r.date<=m.date,'Check the bank date and selected entries.');used.add(id);return net(r)}),'The selection must exactly match the deposit.');
+ }
+ return b;
+}
+let db,book,box,key,demo=false,working=false,view=0,filter='month',month=today().slice(0,7),search='',typeFilter='',limit=50,idle,timer,returning=false,backed='',tick=0;
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=a=>{let s='';for(let i=0;i<a.length;i+=16384)s+=String.fromCharCode(...a.subarray(i,i+16384));return btoa(s)};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const random=n=>crypto.getRandomValues(new Uint8Array(n));
+async function derive(pass,salt){
+ const p=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations:600000,hash:'SHA-256'},p,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(b,k,salt){
+ const iv=random(12);
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(validate(b))));
+ return {format:'Standbook-1',salt,iv:b64(iv),data:b64(new Uint8Array(cipher))};
+}
+async function unlock(raw,pass){
+ if(raw?.format!=='Standbook-1'||typeof raw.salt!=='string'||raw.salt.length!==24||typeof raw.iv!=='string'||raw.iv.length!==16||typeof raw.data!=='string'||raw.data.length>60000000)throw Error('Choose an encrypted Standbook backup.');
+ let b,k;
+ try{k=await derive(pass,raw.salt);b=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(raw.iv)},k,bytes(raw.data))))}catch{throw Error('Could not unlock this ledger. Check the passphrase and file.')}
+ return {b:validate(b),k};
+}
+function connect(){
+ return new Promise((resolve,reject)=>{
+ const q=indexedDB.open('Standbook-private-v1',1);
+ q.onupgradeneeded=()=>q.result.createObjectStore('ledger');
+ q.onerror=()=>reject(Error('Browser storage is unavailable. Use a normal browser window with local storage allowed.'));
+ q.onsuccess=()=>{db=q.result;db.onversionchange=()=>{db.close();location.reload()};resolve()};
+ });
+}
+function disk(next,mark=false){
+ return new Promise((resolve,reject)=>{
+ const tx=db.transaction('ledger',next||mark?'readwrite':'readonly'),s=tx.objectStore('ledger');
+ const read=s.get('current'),last=s.get('backed');let stale=false;
+ read.onsuccess=()=>{
+  if(!next&&!mark)return;
+  if(read.result?.iv!==box?.iv||read.result?.salt!==box?.salt){stale=true;tx.abort();return}
+  if(next)s.put(next,'current');
+  if(mark)s.put(box.iv,'backed');
+ };
+ tx.onabort=()=>reject(Error(stale?'Another tab changed the ledger. Lock and reopen it to get the latest entries.':'Storage failed. Changes were not saved. Check free space and browser settings.'));
+ tx.oncomplete=()=>resolve([read.result,last.result]);
+ });
+}
+async function save(b,k=key,salt=box?.salt){
+ validate(b);
+ if(!demo){
+  const next=await seal(b,k,salt);await disk(next);box=next;key=k;
+  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+ }
+ book=b;modal.close();render();resetIdle();
+}
+function hint(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',4300)}
+function fail(err){const el=modal.open?$('err'):$('issue');if(el){el.textContent=err.message;el.scrollIntoView({block:'nearest'})}else hint(err.message)}
+function resetIdle(){clearTimeout(idle);tick=Date.now();if(book&&!demo)idle=setTimeout(()=>lock(),600000)}
+function lock(){if(working){idle=setTimeout(lock,1000);return}clearTimeout(idle);key=null;book=null;demo=false;location.reload()}
+function btn(action,text,cls='',id=''){return `<button type="button" class="${cls}" data-do="${action}" data-id="${e(id)}">${text}</button>`}
+function options(arr,sel){return arr.map(a=>`<option ${a===sel?'selected':''}>${e(a)}</option>`).join('')}
+const err='<div class="error" role="alert" id="err"></div>';
+function dialog(title,body){modal.innerHTML=`<div class="between"><h2 id="dt">${title}</h2>${btn('close','<span aria-label="Close">×</span>','close')}</div>${body}${err}`;if(!modal.open)modal.showModal()}
+function input(name,label,value='',hint='',attrs=''){return `<label>${label}<input autocomplete="off" id="${name}" name="${name}" value="${e(value)}" ${attrs}>${hint?`<small>${hint}</small>`:''}</label>`}
+const pw=(n,label)=>input(n,label,'','','type="password" required maxlength="256"');
+const amount=(n,label,v,help='',req=false)=>input(n,label,v==null?'':(v/100).toFixed(2),help,`inputmode="decimal" placeholder="0.00" ${req?'required':''}`);
+const dateField=(v=today())=>input('date','Date',v,'',`type="date" required min="1900-01-01" max="${today()}"`);
+const submit=t=>`<button class="primary wide" type="submit">${t}</button>`;
+function gate(){
+ returning=!!box;
+ $('nav').innerHTML='';$('status').innerHTML='<span class="tag">Local & encrypted</span>';
+ page.innerHTML=`<div class="splash"><div class="welcome"><div class="intro"><div class="eyebrow">Your roadside ledger</div><h1>${returning?'Welcome back.':'From the stand<br>to the books.'}</h1><p>Record each sale, see where the money went and check what reached your bank.</p></div>${art}</div>
+ <div class="gate"><h2>${returning?'Unlock your ledger':'Start your ledger'}</h2><p class="muted">${returning?'Open the books stored in this browser.':'Choose a long, unique passphrase. Save it in a password manager. There is no reset.'}</p>
+ <form class="stack" id="gate">${pw('pass','Passphrase')}${returning?'':pw('repeat','Repeat passphrase')+'<small>Use at least 12 characters. Four unrelated words work well.</small>'}
+ ${submit(returning?'Unlock':'Create private ledger')}</form><div id="issue" class="error space" role="alert"></div><hr><div class="between">${btn('demo','Try sample books')}${btn('restore','Open a backup','link')}</div><p class="space muted">Use one device and a regular browser window. Clearing site data can erase your ledger. Keep an encrypted backup outside this browser.</p></div></div>`;
+}
+function samples(){
+ demo=true;book=empty();const d=today();
+ function add(type,title,amt,fee,food,tax,kind,ref,parent=''){const id=uid();book.rows.push({id,date:d,type,title,amount:amt,fee,food,tax,kind,ref,parent,channel:['sale','refund'].includes(type)?'Square':''});return id}
+ add('sale','Saturday pickup',2400,100,2400,0,kinds[0],'A101');
+ add('expense','Paper bags',600,0,0,0,costs[1],'B12');
+ const x=add('sale','Two linen towels',2120,90,0,120,kinds[1],'A102');
+ add('refund','One towel returned',1060,0,0,60,kinds[1],'R102',x);
+ validate(book);render();
+}
+
+
+const line=(a,b,c='')=>`<div class="line ${c}"><span>${a}</span><strong>${b}</strong></div>`;
+const fieldSelect=(id,title,values,v)=>`<label>${title}<select name="${id}" id="${id}">${options(values,v)}</select></label>`;
+const matches=()=>new Map(book.matches.flatMap(m=>m.ids.map(id=>[id,m.ref])));
+const period=()=>filter==='all'?'':filter==='year'?month.slice(0,4):month;
+const sorted=rs=>rs.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
+function periodTools(){
+ return `<div class="tools"><select id="period" aria-label="Reporting period">${[['month','Month'],['year','Year'],['all','All time']].map(([v,s])=>`<option value="${v}" ${filter===v?'selected':''}>${s}</option>`).join('')}</select>${filter==='all'?'':filter==='year'?`<select id="year" aria-label="Year">${options([...new Set([today().slice(0,4),month.slice(0,4),...book.rows.map(r=>r.date.slice(0,4))])].sort().reverse(),month.slice(0,4))}</select>`:`<input aria-label="Month" type="month" min="1900-01" id="month" value="${month}">`}</div>`;
+}
+function actions(){return `<div class="row">${btn('sale','+ Add sale','accent')}${btn('expense','+ Expense')}${btn('more','More')}</div>`}
+function entryList(rs){
+ const map=matches();
+ return rs.length?rs.map(r=>`<button class="item" data-do="edit" data-id="${r.id}"><span><b>${e(r.title)}</b><small>${dateText(r.date)} · ${types[r.type]}${r.ref?' · '+e(r.ref):''}</small></span><span class="amount ${net(r)<0?'minus':'positive'}">${money(net(r))}<small>${map.has(r.id)?'Matched':e(r.channel||r.kind)}</small></span></button>`).join(''):`<div class="empty"><h3>No entries here yet</h3><p class="muted">${book.rows.length?'Try another date or filter.':'Add a payment or the first receipt for your stand.'}</p></div>`;
+}
+function overview(rs){
+ const t=totals(rs),pending=book.rows.filter(r=>r.channel==='Square'&&!matchesCache.has(r.id));
+ const stat=(label,x,n)=>`<section class="panel stat"><div class="eyebrow">${label}</div><strong>${money(x)}</strong><small>${n}</small></section>`;
+ const costsByKind=costs.map(k=>[k,sum(rs.filter(r=>r.kind===k),r=>-net(r))]).filter(([,x])=>x).sort((a,b)=>b[1]-a[1]);
+ return `<div class="between"><h1>Overview</h1>${periodTools()}</div>
+ ${!book.rows.length?'<div class="tip">Start with a receipt. Choose <b>+ Expense</b> for money you spent, or <b>+ Add sale</b> once a payment clears.</div>':''}
+ <section class="hero"><div class="intro"><div class="eyebrow">Cash result</div><div class="sum">${money(t.result)}</div><small>Sales less refunds, expenses and fees. Excludes sales tax.</small>${actions()}</div>${art}</section>
+ <div class="stats">${stat('Sales',t.gross,'Before refunds')}${stat('Expenses',t.spent,'After credits')}${stat('Fees',t.fees,'After credits')}</div>
+ <div class="grid"><div class="stack"><section class="panel"><div class="between"><h2>Latest entries</h2>${btn('view','See all','link','1')}</div><small>Amounts include tax and reflect fees.</small>${entryList(rs.slice(0,5))}</section>
+ <section class="panel"><h2>Where it went</h2>${costsByKind.map(([k,a])=>line(k,money(a))+`<div class="meter"><div style="width:${Math.max(0,Math.min(100,100*a/(costsByKind[0][1]||1)))}%"></div></div>`).join('')||'<p class="muted">Expense categories will appear here.</p>'}<small>Processing fees are shown separately above.</small></section></div>
+ <div class="stack"><section class="panel"><h2>From sales to cash</h2>${line('Cottage food',money(t.food))}${line('Handmade goods',money(t.gross-t.food))}${line('Refunds before tax',money(-t.returns))}${line('Expenses and fees',money(-t.spent-t.fees))}${line('Cash result',money(t.result),'total')}${line('Tax collected less refunds',money(t.tax+t.remit))}${line('Sales tax paid',money(-t.remit))}${line('Net money movement',money(t.flow),'total')}
+ <small class="space">Based on entry dates. Includes startup purchases. Unpaid work, inventory value and income tax are outside this figure.</small></section>
+ <section class="panel"><div class="eyebrow">All dates</div><h2>To check</h2>${line('Unmatched Square entries',pending.length)}${line('Unmatched net',money(sum(pending,net)))}${line('Sales tax balance',money(totals(book.rows).tax))}${btn('view','Check deposits','link','2')}<small>Compare the tax balance with your filings. A negative amount can indicate a credit or missing entries.</small></section></div></div>`;
+}
+function filterRows(){
+ const rs=sorted(book.rows.filter(r=>r.date.startsWith(period())&&(!typeFilter||r.type===typeFilter)&&[r.title,r.ref,r.channel,r.kind,matchesCache.get(r.id)||''].join(' ').toLowerCase().includes(search.toLowerCase().trim())));
+ $('results').innerHTML=`<p class="muted">${rs.length} entries · Net movement ${money(sum(rs,net))}</p>${entryList(rs.slice(0,limit))}${rs.length>limit?btn('load','Show more','wide'):''}`;
+}
+function entries(){
+ return `<div class="between"><h1>Entries</h1>${actions()}</div><div class="between">${periodTools()}<div class="tools"><input type="search" aria-label="Search entries" id="search" class="search" value="${e(search)}" placeholder="Search entries"><select id="typeFilter" aria-label="Entry type"><option value="">All types</option>${Object.entries(types).map(([v,t])=>`<option value="${v}" ${typeFilter===v?'selected':''}>${t}</option>`).join('')}</select></div></div><section class="panel"><p class="muted">Select an entry for its receipt details. The amount shown includes tax and reflects fees.</p><div id="results"></div></section>`;
+}
+function deposits(){
+ const open=sorted(book.rows.filter(r=>r.channel==='Square'&&!matchesCache.has(r.id)));
+ return `<h1>Check deposits</h1><p>Choose the transactions in one Square transfer, then copy the amount from your bank. A match never adds a sale.</p><div class="grid space"><section class="panel"><h2>Unmatched</h2><small>All dates · ${open.length} entries</small>${open.length?`<form id="match">${open.map(r=>`<label class="check"><input name="ids" value="${r.id}" type="checkbox"><span>${e(r.title)}<small>${dateText(r.date)} · ${e(r.ref||types[r.type])}</small></span><strong>${money(net(r))}</strong></label>`).join('')}<div class="stack space">${line('Expected transfer','<span id="expected">$0.00</span>','total')}${dateField()}${input('ref','Transfer reference','','Use the transfer ID, never your account number.','maxlength="48" required')}${amount('bank','Amount at bank ($)',null,'Include a minus sign for a debit.',true)}<div id="compare" class="tip"></div>${submit('Match deposit')}</div></form>`:'<p class="space">No unmatched Square payments.</p>'}</section><div class="stack"><section class="panel"><h2>Matched deposits</h2>${sorted(book.matches).map(m=>`<button class="item" data-do="unmatch" data-id="${m.id}"><span>${e(m.ref)}<small>${dateText(m.date)} · ${m.ids.length} entries</small></span><b>${money(m.amount)}</b></button>`).join('')||'<p class="muted">Confirmed matches will appear here.</p>'}</section><section class="panel"><h3>If the numbers differ</h3><p>Check the transfer details for timing, refunds, fees and holds. Only match a transfer with the same set of entries and exact amount.</p><small>Leave complex adjustments unmatched and keep the statement. Cash and Other are checked separately.</small></section></div></div>`;
+}
+function backups(){
+ return `<h1>Backups & reports</h1><p>Keep a copy outside your browser after each day of sales.</p><div class="pair space"><section class="panel stack"><h2>Encrypted backup</h2><div class="tip">${backed===box?.iv?'Backup download requested for this version. Check the saved file.':'Your latest changes need a backup.'}</div><p>Save the whole ledger to a private local folder or removable drive. Keep two dated copies and your passphrase separately.</p>${btn('backup','Download backup','primary wide')}${btn('restore','Check or restore a backup','wide')}<small>Use a backup to move devices. Restoring replaces the ledger here. There is no automatic merge.</small></section><section class="panel stack"><h2>Spreadsheet report</h2><p>Save entries for the selected period, including original amounts, fees, tax, cash result and deposit references.</p>${periodTools()}<div class="tip warn">CSV files are readable by anyone with the file. Save privately. Only an encrypted backup can restore your ledger.</div>${btn('csv','Export CSV','wide')}</section></div><section class="panel space"><h2>Where your records live</h2><p>This browser keeps the encrypted ledger on this device. Moving to a different address, switching browsers or clearing site data can leave you with a blank ledger. Use a regular window. Lock when done.</p><p>Only enter business descriptions and receipt references. Never enter card details, customer names or pickup codes. The books lock after 10 minutes of inactivity. Unsaved forms will close.</p>${btn('passchange','Change passphrase')}</section>`;
+}
+let matchesCache;
+function render(){
+ matchesCache=matches();
+ $('nav').innerHTML=nav.map((v,i)=>btn('view',v,view===i?'on':'',i)).join('');
+ $('status').innerHTML=demo?btn('exit','Exit sample'):btn('lock','Lock');
+ page.innerHTML=(demo?`<div class="demo between"><b>Sample books · Changes disappear on exit</b></div>`:backed!==box.iv&&book.rows.length&&view!==3?`<div class="between"><span class="minor">Changes since last backup</span>${btn('backup','Back up now','link')}</div>`:'')+
+ '<div class="error" role="alert" id="issue"></div>'+
+ (view===0?overview(sorted(book.rows.filter(r=>r.date.startsWith(period())))):view===1?entries():view===2?deposits():demo?'<section class="panel"><h2>Backups are off in the sample</h2>In your own ledger, download an encrypted copy, test a restore or export a readable CSV.</section>':backups());
+ if(view===1)filterRows();if($('match'))compare();
+}
+function compare(){
+ const chosen=new FormData($('match')).getAll('ids'),expected=sum(book.rows.filter(r=>chosen.includes(r.id)),net);
+ $('expected').textContent=money(expected);
+ let diff;try{diff=int($('bank').value,true)-expected}catch{}
+ $('compare').textContent=!chosen.length?'Select at least one entry.':!$('bank').value.trim()?'Enter the bank amount.':diff===undefined?'Check the amount.':diff?`Bank minus expected ${money(diff)}`:'Exact match';
+}
+function more(){
+ dialog('Other entries',`<div class="stack"><p>Record only money that actually moved.</p>${btn('refund','Refund a customer','wide')}${btn('tax','Record sales tax paid','wide')}${btn('credit','Record an expense credit','wide')}<small>For a returned purchase, record a credit under the original expense category.</small></div>`);
+}
+function edit(type,id=''){
+ const old=book.rows.find(x=>x.id===id),r=old||{type},refund=r.type==='refund',sale=r.type==='sale',tax=r.type==='tax';
+ const match=matchesCache.get(id),parents=sorted(book.rows.filter(x=>x.type==='sale'));
+ if(refund&&!parents.length){dialog('Refund','<p>Record the original sale first so the refund can be checked against it.</p>');return}
+ const original=r.parent||parents[0]?.id;
+ const choices=parents.map(x=>`<option value="${x.id}" ${original===x.id?'selected':''}>${e(x.ref||x.date)} · ${e(x.title)} · ${money(x.amount)}</option>`).join('');
+ dialog(`${old?'Edit':'Add'} ${types[r.type].toLowerCase()}`,`<form id="entry" class="stack" data-type="${r.type}" data-id="${id}"><fieldset class="stack" style="border:0;padding:0;margin:0;min-width:0" ${match?'disabled':''}>${refund?`<label>Original sale<select name="parent" id="parent">${choices}</select></label><small id="remaining"></small>`:''}
+ ${input('title',sale?'What did you sell?':refund?'Reason':tax?'Payment description':'What was it for?',r.title??(tax?'Sales tax payment':''),'','required maxlength="90" placeholder="'+(sale?'e.g. Saturday pickup':refund?'e.g. Returned order':'e.g. Paper bags')+'"')}
+ <div class="pair">${dateField(r.date)}${input('ref',sale?'Receipt or invoice ID':'Reference (optional)',r.ref,'','maxlength="48"')}</div>
+ ${sale?`<div class="pair">${fieldSelect('kind','What kind?',kinds,r.kind)}${fieldSelect('channel','Paid via',channels,r.channel)}</div>`:refund||tax?'':fieldSelect('kind','Category',costs,r.kind)}
+ ${amount('amount',sale?'Total paid by customer ($)':refund?'Total refunded ($)':r.type==='credit'?'Credit received ($)':'Amount paid ($)',r.amount,sale?'Include tax. Enter the full payment before fees.':'',true)}
+ ${payment(r)?`<div id="mixed">${amount('food','Food part before tax ($)',r.food,'The remainder excluding tax counts as handmade goods.')}</div><div class="pair">${amount('tax',refund?'Tax returned ($)':'Tax included ($)',r.tax,'Use the receipt.')}${amount('fee',refund?'Fee credited ($)':'Processing fee ($)',r.fee,refund?'Only if credited.':'Use the actual fee.')}</div>`:''}
+ <div id="preview" class="tip"></div><small>Use business references only. Leave out personal and card details.</small></fieldset>
+ ${match?`<div class="tip">Matched to ${e(match)}. Undo this match in Deposits to edit.</div>`:submit('Save entry')}${old&&!match?btn('delete','Delete entry','danger wide',id):''}</form>`);
+ updatePreview();
+}
+function parseEntry(){
+ const f=$('entry'),d=Object.fromEntries(new FormData(f)),type=f.dataset.type,parent=book.rows.find(x=>x.id===d.parent);
+ const amount=int(d.amount),tax=int(d.tax),fee=int(d.fee),kind=parent?.kind||d.kind||'Tax payment';
+ return {id:f.dataset.id||uid(),type,title:d.title.trim(),ref:d.ref.trim(),date:d.date,channel:parent?.channel||d.channel||'',kind,amount,tax,fee,parent:parent?.id||'',food:kind===kinds[2]?int(d.food):kind===kinds[0]?amount-tax:0};
+}
+function updatePreview(){
+ const f=$('entry');if(!f||f.querySelector('fieldset').disabled){if(f&&$('mixed'))$('mixed').hidden=book.rows.find(r=>r.id===f.dataset.id).kind!==kinds[2];if(f)$('preview').textContent='Net movement '+money(net(book.rows.find(r=>r.id===f.dataset.id)));return}
+ const orig=book.rows.find(x=>x.id===$('parent')?.value);
+ if(orig){
+  const a=remainder(orig,book.rows.filter(r=>r.id!==f.dataset.id));
+  $('remaining').textContent=`Available · ${money(a.food)} food, ${money(a.other)} goods, ${money(a.tax)} tax, ${money(a.fee)} fees`;
+ }
+ if($('mixed'))$('mixed').hidden=(orig?.kind||$('kind')?.value)!==kinds[2];
+ try{const r=parseEntry();$('preview').textContent=`Money movement ${money(net(r))} · Cash result ${money(net(r)-taxPart(r))}`}catch(x){$('preview').textContent=x.message}
+}
+
+
+function download(data,name,type){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function backup(){
+ if(demo||!box)return;
+ download(JSON.stringify(box),`Standbook-${today()}-${box.iv.replace(/[^\w]/g,'').slice(0,8)}.standbook`,'application/octet-stream');
+ await disk(null,true);backed=box.iv;if(book)render();hint('Check Downloads for your encrypted backup.');
+}
+function csv(){
+ const table=[['Date','Type','Description','Category','Channel','Reference','Total USD','Tax included USD','Fee or fee credit USD','Food before tax USD','Goods before tax USD','Tax balance change USD','Net movement USD','Cash result USD','Transfer ID','Bank date','Entry ID','Original sale ID']];
+ const number=x=>(x/100).toFixed(2),safe=x=>/^[\s]*[=+@-]/.test(x)?"'"+x:x;
+ const batches=new Map(book.matches.map(m=>[m.ref,m.date]));
+ for(const r of sorted(book.rows.filter(r=>r.date.startsWith(period()))).reverse()){
+  const m=matchesCache.get(r.id)||'';
+  table.push([r.date,types[r.type],safe(r.title),r.kind,r.channel,safe(r.ref),number(r.amount),number(r.tax),number(r.fee),number(r.food),number(payment(r)?r.amount-r.tax-r.food:0),number(taxPart(r)),number(net(r)),number(net(r)-taxPart(r)),safe(m),batches.get(m)||'',r.id,r.parent]);
+ }
+ download('\uFEFF'+table.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n'),`Standbook-${period()||'all'}.csv`,'text/csv;charset=utf-8');
+}
+function restore(){
+ dialog('Check a backup',`<form class="stack" id="restore"><p>Choose a .standbook file and enter the passphrase it used. You can check the contents before replacing anything.</p><label>Encrypted backup<input type="file" required id="file"></label>${pw('unlock','Backup passphrase')}${submit('Check backup')}</form>`);
+}
+let restored;
+async function inspect(){
+ const file=$('file').files[0];
+ if(!file||file.size>64000000)throw Error('Select a Standbook file smaller than 64 MB.');
+ let raw;try{raw=JSON.parse(await file.text())}catch{throw Error('Unreadable file. Choose an encrypted .standbook backup.')}
+ const {b,k}=await unlock(raw,$('unlock').value);
+ restored={b,k,salt:raw.salt};
+ const describe=data=>`${data.rows.length} entries · ${money(totals(data.rows).result)} cash result · ${data.matches.length} deposits`;
+ dialog('Backup verified',`<form id="replace" class="stack"><p><b>Backup</b><br>${describe(b)}<br><small>${e(file.name)} · Latest entry ${sorted(b.rows)[0]?.date||'none'}</small></p>${box?`<div class="tip warn">${book?'Current books<br>'+describe(book):'There is a ledger here already.'}<br>Restoring replaces the current books. Download and check your current backup first.</div>${btn('backup','Download current backup','wide')}<label class="check"><input required type="checkbox">I saved my current copy and want to replace it.</label>`:''}<p>Restored books use the backup passphrase.</p>${btn('close','Finish check without restoring','wide')}${submit('Restore this backup')}</form>`);
+}
+async function handleForm(f){
+ if(f.id==='gate'){
+  const p=$('pass').value;
+  if(returning){const {b,k}=await unlock(box,p);key=k;book=b;render();resetIdle()}
+  else{
+   if(p.trim().length<12||p!==$('repeat').value)throw Error('Use at least 12 characters and enter the same passphrase twice.');
+   const salt=b64(random(16));await save(empty(),await derive(p,salt),salt);
+  }
+  scrollTo(0,0);
+ }else if(f.id==='entry'){
+  const r=parseEntry(),b=structuredClone(book),idx=b.rows.findIndex(x=>x.id===r.id);
+  if((!r.ref||r.type!=='sale')&&idx<0&&book.rows.some(x=>x.date===r.date&&x.title===r.title&&x.type===r.type&&x.amount===r.amount&&x.ref===r.ref)&&!confirm('A similar entry already exists. Save a second one?'))return;
+  if(idx<0)b.rows.push(r);else b.rows[idx]=r;
+  validate(b);await save(b);
+  if(!r.date.startsWith(period())||view===1){month=r.date.slice(0,7);search='';typeFilter='';render()}
+  hint('Entry saved'+(demo?' in sample books':'.'));
+ }else if(f.id==='match'){
+  const d=new FormData(f),b=structuredClone(book);
+  if(!d.getAll('ids').length||!d.get('ref').trim()||!d.get('bank').trim())throw Error('Select the entries and enter the transfer amount and reference.');
+  b.matches.push({id:uid(),date:d.get('date'),ids:d.getAll('ids'),ref:d.get('ref').trim(),amount:int(d.get('bank'),true)});
+  await save(b);hint('Deposit matched.');
+ }else if(f.id==='restore')await inspect();
+ else if(f.id==='replace'){
+  const {b,k,salt}=restored;filter='all';search='';typeFilter='';view=0;await save(b,k,salt);hint('Restored. Use the backup passphrase.');
+ }else if(f.id==='change'){
+  await unlock(box,$('current').value);const p=$('newpass').value;
+  if(p.trim().length<12||p!==$('repeat').value)throw Error('Use 12 or more characters and match both entries.');
+  const salt=b64(random(16));await save(book,await derive(p,salt),salt);hint('Passphrase changed. Make a new backup.');
+ }
+}
+async function action(a,id){
+ if(a==='close')modal.close();
+ else if(a==='demo'){samples();scrollTo(0,0)}
+ else if(a==='lock'||a==='exit')lock();
+ else if(a==='view'){view=+id;search='';typeFilter='';limit=50;render();scrollTo(0,0)}
+ else if(a==='more')more();
+ else if(a==='edit'||Object.hasOwn(types,a))edit(a,id);
+ else if(a==='delete'){
+  if(confirm('Delete this entry permanently? For money returned to a customer, use Refund instead.')){
+   const b=structuredClone(book);b.rows=b.rows.filter(r=>r.id!==id);await save(b);hint('Entry deleted.');
+  }
+ }else if(a==='unmatch'){
+  const m=book.matches.find(m=>m.id===id);
+  dialog('Transfer details',`<p>${e(m.ref)} · ${dateText(m.date)} · ${money(m.amount)}</p>${book.rows.filter(r=>m.ids.includes(r.id)).map(r=>line(e(r.title)+' '+e(r.ref),money(net(r)))).join('')}<p class="space">Undoing the match leaves all entries in place.</p>${btn('undo','Undo match','wide',id)}`);
+ }else if(a==='undo'){
+  const b=structuredClone(book);b.matches=b.matches.filter(m=>m.id!==id);await save(b);hint('Match removed.');
+ }else if(a==='passchange')dialog('Change passphrase',`<form id="change" class="stack">${pw('current','Current passphrase')}${pw('newpass','New passphrase (12+ characters)')}${pw('repeat','Repeat new passphrase')}<small>Old backups keep their old passphrase.</small>${submit('Change passphrase')}</form>`);
+ else if(a==='backup')await backup();
+ else if(a==='restore')restore();
+ else if(a==='csv'&&!demo)csv();
+ else if(a==='load'){limit+=50;filterRows()}
+}
+async function run(fn){
+ if(working)return;
+ working=true;
+ const err=$(modal.open?'err':'issue');if(err)err.textContent='';
+ try{await fn()}catch(x){fail(x)}finally{working=false}
+}
+document.addEventListener('click',event=>{const b=event.target.closest('[data-do]');if(b)run(()=>action(b.dataset.do,b.dataset.id))});
+document.addEventListener('submit',ev=>{ev.preventDefault();run(()=>handleForm(ev.target))});
+document.addEventListener('input',ev=>{
+ if(ev.target.closest('#entry'))updatePreview();
+ if(ev.target.closest('#match'))compare();
+ if(ev.target.id==='search'){search=ev.target.value;limit=50;filterRows()}
+});
+document.addEventListener('change',ev=>{
+ const {id,value}=ev.target;
+ if(id==='period')filter=value;
+ else if(id==='month'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(value))month=value;
+ else if(id==='year')month=value+month.slice(4);
+ else if(id==='typeFilter')typeFilter=value;
+ else return;
+ limit=50;render();
+});
+modal.addEventListener('close',()=>{if(!modal.open){modal.replaceChildren();restored=null}});
+modal.addEventListener('cancel',ev=>{if(working)ev.preventDefault()});
+for(const ev of ['pointerdown','keydown','input','scroll'])document.addEventListener(ev,resetIdle,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&book&&!demo&&Date.now()-tick>=600000)lock()});
+window.addEventListener('pageshow',ev=>{if(ev.persisted)lock()});
+(async()=>{
+ try{
+  if(!window.isSecureContext||!crypto.subtle||!window.indexedDB||!crypto.randomUUID||!window.structuredClone||window.self!==window.top)throw Error('Open Standbook directly in a current browser using HTTPS or the downloaded file.');
+  await connect();[box,backed]=await disk();gate();
+ }catch(x){page.textContent=x.message}
+})();
+</script>
+</body></html>
